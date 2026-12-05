@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* =========================================================
+   THEME VARIABLES
+========================================================= */
+@theme {
+
+/* Dark: Deep Teal, Forest Green and Safari Gold. */
+  --color-dark-mainbg: #071F20;
+  --color-dark-secbg: #103B38;
+  --color-dark-cards: #164541;
+
+  --color-dark-accent: #DCA72C;
+  --color-dark-accentsec: #DCA72C;
+
+  --color-dark-heading: #F5F0E5;
+  --color-dark-text: #D5DED6;
+  --color-dark-muted-text: #A5B5AA;
+  
+  --color-dark-highlight: #B96942;
+  --color-dark-icon: #14B8A6;
+  --color-dark-icon-muted: #A1A1AA;
+
+
+/* Light: Warm Ivory, Safari Green and Antique Gold. */
+  --color-mainbg: #F7F4EA;
+  --color-secbg: #FFFFFF;
+  --color-cards: #E9DDC5;
+
+  --color-accent: #174C40;
+  --color-accentsec: #C58C19;
+
+  --color-heading: #18332C;
+  --color-text: #344A40;
+  --color-muted-text: #718078;
+
+  --color-highlight: #718A62;
+  --color-icon: #14B8A6;
+  --color-icon-muted: #52525B;
+
+
+  /* OPTIONAL EXTRA COLORS */
+  --color-border: #e5e7eb;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+
+  /* My Fonts */
+  --font-agbalumo: "Agbalumo";
+  --font-allura: "Allura";
+  --font-anton: "Anton";
+  --font-bebas: "Bebas Neue";
+  --font-bodoni: "Bodoni Moda";
+  --font-cabin: "Cabin Condensed";
+  --font-cinzel-decorative: "Cinzel Decorative";
+  --font-cinzel: "Cinzel";
+  --font-cormorant: "Cormorant";
+  --font-dm-sans: "DM Sans";
+  --font-geist: "Geist";
+  --font-inter: "Inter";
+  --font-italiana: "Italiana";
+  --font-italianno: "Italianno";
+  --font-josefin: "Josefin Sans";
+  --font-jost: "Jost";
+  --font-league: "League Spartan";
+  --font-lexend: "Lexend Deca";
+  --font-longcang: "Long Cang";
+  --font-lustria: "Lustria";
+  --font-marck: "Marck Script";
+  --font-montserrat: "Montserrat";
+  --font-mr-dafoe: "Mr Dafoe";
+  --font-oswald: "Oswald";
+  --font-outfit: "Outfit";
+  --font-playfair: "Playfair Display";
+  --font-raleway: "Raleway";
+  --font-roboto: "Roboto";
+  --font-trade-winds: "Trade Winds";
+  --font-urbanist: "Urbanist";
+
+  /* Custom Font Sizes */
+  --text-xs: 0.78125rem;  /* 12.5px */
+  --text-sm: 0.90625rem;  /* 14.5px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+}
+
+
+/* =========================================================
+   BASE LAYER
+   ========================================================= */
+@layer base {
+
+  :root {
+    font-family: 'Inter'/* , system-ui, Avenir, Helvetica, Arial, sans-serif */;
+    --color-border: #e5e7eb;
+  }
+
+  /* DARK THEME OVERRIDES */
+  .dark {
+    /* --color-mainbg: var(--color-dark-mainbg);
+    --color-secbg:  var(--color-dark-secbg);
+    --color-cards: var(--color-dark-cards);
+    
+    --color-accent: var(--color-dark-accent);
+    --color-accentsec: var(--color-dark-accentsec);
+    
+    --color-heading: var(--color-dark-heading);
+    --color-text: var(--color-dark-text);
+    --color-muted-text: var(--color-dark-muted-text);
+    
+    --color-highlight: var(--color-dark-highlight); 
+    --color-icon: var(--color-dark-icon);
+    --color-icon-muted: var(--color-dark-icon-muted); */
+  }
+
+  /* GLOBAL BODY STYLES */
+  html,
+  body { 
+    @apply scroll-smooth p-0 m-0 w-full overflow-x-hidden transition-colors duration-300;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--color-mainbg);
+    color: var(--color-text);
+
+  }
+
+  /* =====================================================
+     LINK DEFAULTS
+  ===================================================== */
+  a {
+    @apply transition-colors duration-300;
+  }
+
+}
+
+/* =========================================================
+   CUSTOM UTILITIES
+   Reusable helper classes.
+========================================================= */
+@layer utilities {
+  /* HEADINGS */
+  .mainHeading{
+    @apply font-bold tracking-wide text-2xl; 
+  }
+  .subHeading{
+    @apply font-semibold text-2xl leading-10 font-sans text-text;
+  }
+
+  /* FLEX ROW UTILITIES */
+  .flex-row-center {
+    @apply flex flex-row items-center;
+  }
+  .flex-row-start {
+    @apply flex flex-row items-start;
+  }
+  .flex-row-end {
+    @apply flex flex-row items-end;
+  }
+
+
+  /* FLEX COLUMN UTILITIES */
+  .flex-col-start {
+    @apply flex flex-col items-start;
+  }
+  .flex-col-center {
+    @apply flex flex-col items-center justify-center;
+  }
+  .flex-col-end {
+    @apply flex flex-col items-end justify-center;
+  }
+
+
+  /* ICONS */
+  .normalIconBox {
+    @apply w-8 h-8 p-1.25 rounded-full bg-muted-text/10 flex flex-row items-center justify-center;
+  }
+  .normalIcon{
+    @apply w-6 h-6 text-icon-muted;
+  }
+  .bigIconBox {
+    @apply w-16 h-16 p-1.25 rounded-full bg-muted-text/10 flex flex-row items-center justify-center;
+  }
+  .bigIcon{
+    @apply w-12 h-12 text-accent/70;
+  }
+  .accentIcon{
+    @apply w-6 h-6 text-accent;
+  }
+
+  /* .bg-muted-text{
+    @apply bg-muted-text;
+  } */
+
+  /* HOVER EFFECT */
+  .hover-effect {
+    @apply transition-all duration-300 hover:brightness-90;
+  }
+  .headerLink li{
+    @apply hover:text-accent text-text text-[14px];
+  }
+
+
+  /* ADMIN DASHBORD SECTION */
+  .dashSideBarLinks li{
+  @apply w-full px-2 py-1 text-sm tracking-wide text-muted-text flex flex-row items-center gap-2 hover:bg-mainbg border-l-2 hover:border-accent duration-300 cursor-pointer;
+  } 
+  
+  /* content area  */
+  .dataTable tr{
+    @apply  text-text;
+  }
+
+  /* Footer */
+  .footerLink li{
+    @apply text-muted-text hover:text-accent transition-all duration-300 cursor-pointer text-sm;
+  }
+}
+
+
+/* About page */
+.missionVission{
+  @apply w-1/4 mb-4 pb-2 text-3xl text-text border-b-2 border-accent/50;
+}
+
+/* =========================================================
+   COMPONENTS
+   Reusable UI components.
+========================================================= */
+@layer components {
+/* BUTTONS */
+  .btn-primary {
+    @apply px-2 sm:px-4.5 py-2.25 text-sm bg-accent text-black rounded-xl shadow-md hover:brightness-95 duration-300 cursor-pointer;
+  }
+  .btn-secondary {
+    @apply px-4 sm:px-6 py-2 bg-transparent text-white rounded-md shadow-md cursor-pointer;
+  }
+
+  .blob{
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  
+}
+
+
+/* =====================================================
+  CUSTOM SCROLL BAR
+===================================================== */
+.chat-scroll {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--color-bar) transparent; 
+}
+/* Chrome, Edge, Safari */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px; 
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-mainbg);
+  border-radius: 10px;
+}
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bg)
+}
